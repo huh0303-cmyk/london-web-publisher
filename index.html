@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>런던 딸깍 발행기 (블로그스팟)</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <header>
+    <h1>런던 딸깍 발행기 · 블로그스팟</h1>
+    <nav>
+      <button class="tab active" data-tab="publish">발행</button>
+      <button class="tab" data-tab="history">발행 기록</button>
+      <button class="tab" data-tab="settings">설정</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="fileWarn" class="warn" hidden>
+      이 파일을 PC에서 직접 열면 구글 로그인이 되지 않습니다. 반드시 <b>인터넷 주소(https://…)</b>로 열어 주세요.
+    </div>
+
+    <section id="publish" class="panel active">
+      <div class="actions">
+        <button id="loginBtn" class="ghost">구글 로그인</button>
+        <span id="loginState" class="hint">로그인 필요</span>
+      </div>
+
+      <div class="grid">
+        <label>① 블로그
+          <select id="blogSelect"><option value="">로그인 후 선택</option></select>
+        </label>
+        <label>글 형식
+          <select id="preset"></select>
+        </label>
+      </div>
+
+      <label>② 주제 키워드 <small>(한 줄에 하나씩 — 여러 줄이면 줄마다 한 편씩)</small>
+        <textarea id="keywords" rows="5" placeholder="예) 런던 여행 3박4일 코스&#10;런던 지하철 오이스터 카드 사용법"></textarea>
+      </label>
+
+      <div class="grid">
+        <label>③ 이미지 수
+          <input id="imageCount" type="number" min="0" max="6" value="3" />
+        </label>
+        <label>분량(자)
+          <select id="length">
+            <option value="1500">1,500</option>
+            <option value="2500" selected>2,500</option>
+            <option value="4000">4,000</option>
+          </select>
+        </label>
+        <label>어조
+          <select id="tone">
+            <option>친근한 정보형</option>
+            <option>전문가 리뷰형</option>
+            <option>담백한 설명형</option>
+          </select>
+        </label>
+        <label>발행 방식
+          <select id="status">
+            <option value="draft">임시글(검토 후 발행)</option>
+            <option value="publish">즉시 발행</option>
+            <option value="schedule">예약 발행</option>
+          </select>
+        </label>
+        <label id="intervalWrap" hidden>예약 간격(시간)
+          <input id="interval" type="number" min="1" value="3" />
+        </label>
+      </div>
+
+      <label>추가 지시 <small>(선택)</small>
+        <input id="extra" type="text" placeholder="예) 아이 동반 가족 기준으로" />
+      </label>
+
+      <label class="check"><input id="reviewMode" type="checkbox" checked /> 발행 전에 글·이미지 확인하기 (추천)</label>
+
+      <div class="actions">
+        <button id="runBtn" class="primary">④ 딸깍 — 자동 발행</button>
+        <button id="stopBtn" class="ghost" disabled>중지</button>
+      </div>
+
+      <div id="reviews"></div>
+      <p class="hint">블로그스팟 글에는 '검색 설명(메타 설명)'을 API로 넣을 수 없어서, 발행 후 블로그스팟 편집 화면에서 직접 입력해야 합니다. 로그에 글 편집 주소가 함께 표시됩니다.</p>
+
+      <ol id="log" class="log"></ol>
+    </section>
+
+    <section id="history" class="panel">
+      <div class="actions"><button id="clearHistory" class="ghost">기록 지우기</button></div>
+      <p class="hint">기록은 이 브라우저에만 저장됩니다.</p>
+      <table>
+        <thead><tr><th>시간</th><th>블로그</th><th>제목</th><th>상태</th><th>작업자</th></tr></thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </section>
+
+    <section id="settings" class="panel">
+      <h2>작업자</h2>
+      <label>이름 (발행 기록에 남음)
+        <input id="workerName" type="text" placeholder="예) 김직원" />
+      </label>
+
+      <h2>구글 (블로그스팟)</h2>
+      <p class="hint">구글 클라우드에서 만든 <b>OAuth 클라이언트 ID</b>를 넣으세요. (비밀번호 아님)</p>
+      <label>OAuth 클라이언트 ID
+        <input id="googleClientId" type="text" placeholder="xxxx.apps.googleusercontent.com" />
+      </label>
+      <p class="hint">구글 클라우드의 '승인된 리디렉션 URI'에 아래 주소를 똑같이 등록해야 로그인이 됩니다:<br />
+        <code id="redirectUri" class="code"></code></p>
+
+      <h2>글 쓰기 AI</h2>
+      <div class="grid">
+        <label>Claude API 키
+          <input id="claudeKey" type="password" placeholder="sk-ant-..." />
+        </label>
+        <label>Claude 모델
+          <select id="claudeModel">
+            <option value="claude-opus-5-5">Claude Opus 5.5 (기본·고품질)</option>
+            <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (빠르고 저렴)</option>
+            <option value="claude-haiku-5-5">Claude Haiku 5.5 (가장 저렴)</option>
+          </select>
+        </label>
+        <label>글 품질(effort)
+          <select id="claudeEffort">
+            <option value="low">low — 빠름</option>
+            <option value="medium" selected>medium — 균형</option>
+            <option value="high">high — 꼼꼼함</option>
+          </select>
+        </label>
+      </div>
+
+      <h2>이미지</h2>
+      <p class="hint">블로그스팟은 이미지를 직접 올릴 수 없어서, 만든 이미지를 <b>워드프레스 사이트의 미디어 라이브러리</b>에 올리고 그 주소를 씁니다. 아래 워드프레스 사이트 하나를 지정하세요.</p>
+      <div class="grid">
+        <label>이미지 제공자
+          <select id="imageProvider">
+            <option value="openai">OpenAI (ChatGPT 이미지)</option>
+            <option value="gemini">Google Gemini (이미지)</option>
+          </select>
+        </label>
+        <label>OpenAI API 키
+          <input id="openaiKey" type="password" placeholder="sk-..." />
+        </label>
+        <label>Gemini API 키
+          <input id="geminiKey" type="password" placeholder="AIza..." />
+        </label>
+        <label>이미지 크기
+          <select id="imageSize">
+            <option value="1536x1024">1536×1024 (가로)</option>
+            <option value="1024x1024">1024×1024 (정사각)</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid">
+        <label>이미지 호스트 사이트 주소
+          <input id="hostUrl" type="url" placeholder="https://korea365.org" />
+        </label>
+        <label>워드프레스 사용자명
+          <input id="hostUser" type="text" />
+        </label>
+        <label>응용 프로그램 비밀번호
+          <input id="hostPass" type="password" placeholder="xxxx xxxx xxxx xxxx" />
+        </label>
+      </div>
+
+      <div class="actions"><button id="saveSettings" class="primary">설정 저장</button></div>
+
+      <h2>직원에게 배포</h2>
+      <p class="hint">설정을 파일로 내보내 다른 PC에서 가져오기 하면 같은 설정이 들어갑니다. 키가 들어 있으니 메신저 공개방에 올리지 마세요.</p>
+      <div class="actions">
+        <button id="exportSettings" class="ghost">설정 내보내기</button>
+        <label class="ghost filebtn">설정 가져오기 <input id="importSettings" type="file" accept="application/json" hidden /></label>
+        <label class="check"><input id="exportWithKeys" type="checkbox" /> AI 키도 함께 내보내기</label>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

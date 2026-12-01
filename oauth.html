@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>구글 로그인 완료</title>
+  <style>
+    body { font: 15px/1.6 -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; padding: 32px; color: #1d2327; }
+  </style>
+</head>
+<body>
+  <p id="msg">로그인 처리 중입니다. 이 창은 자동으로 닫힙니다…</p>
+  <script>
+    // 구글이 주소의 #뒤에 토큰을 붙여 돌려보냅니다. 그 값을 발행기 창으로 넘기고 닫습니다.
+    (function () {
+      var params = new URLSearchParams(location.hash.replace(/^#/, ""));
+      var data = {
+        type: "blogger-oauth",
+        token: params.get("access_token"),
+        expiresIn: params.get("expires_in")
+      };
+      if (window.opener) {
+        window.opener.postMessage(data, location.origin);
+        window.close();
+      } else {
+        document.getElementById("msg").textContent =
+          data.token ? "로그인은 됐습니다. 이 창을 닫고 발행기 화면으로 돌아가세요."
+                     : "발행기 창에서 다시 로그인해 주세요.";
+      }
+    })();
+  </script>
+</body>
+</html>
