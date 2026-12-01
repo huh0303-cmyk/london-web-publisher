@@ -101,6 +101,8 @@ function load() {
   if (pick.preset && PRESETS[pick.preset]) $("preset").value = pick.preset;
   $("tone").value = PRESETS[$("preset").value].tone;
   if (pick.imageCount != null) $("imageCount").value = pick.imageCount;
+  if (pick.intervalMin) $("intervalMin").value = pick.intervalMin;
+  if (pick.intervalMax) $("intervalMax").value = pick.intervalMax;
 
   session = store.get("session", null);
   setLoggedIn(!!(session && session.expiresAt > Date.now()));
@@ -327,7 +329,8 @@ async function run() {
   const keywords = getKeywords();
   const imageCount = Math.max(0, Math.min(6, parseInt($("imageCount").value, 10) || 0));
   const publishMode = $("status").value;
-  const intervalH = Math.max(1, parseInt($("interval").value, 10) || 1);
+  const gapMin = Math.max(1, parseFloat($("intervalMin").value) || 15);
+  const gapMax = Math.max(gapMin, parseFloat($("intervalMax").value) || 20);
   const reviewMode = $("reviewMode").checked;
   const imgKey = settings.imageProvider === "gemini" ? settings.geminiKey : settings.openaiKey;
 
@@ -349,11 +352,12 @@ async function run() {
   if (!reviewMode && publishMode === "publish" && keywords.length > 1 &&
       !confirm(`${keywords.length}편을 '${target.name}'에 바로 공개 발행합니다. 확인 없이 진행할까요?`)) return;
 
-  store.set("lastPick", { platform: plat, target: target.id, preset: $("preset").value, imageCount });
+  store.set("lastPick", { platform: plat, target: target.id, preset: $("preset").value, imageCount, intervalMin: gapMin, intervalMax: gapMax });
   $("runBtn").disabled = true; $("stopBtn").disabled = false; stopRequested = false;
   $("log").innerHTML = "";
   $("reviews").innerHTML = "";
   let done = 0;
+  let nextAt = Date.now(); // 예약 시각은 이 시각부터 편마다 무작위 간격만큼 뒤로 밀립니다
 
   for (let i = 0; i < keywords.length; i++) {
     if (stopRequested) break;
@@ -369,7 +373,11 @@ async function run() {
         if (decision === "skip") { log("건너뛰었습니다"); continue; }
       }
 
-      const scheduleAt = publishMode === "schedule" ? new Date(Date.now() + (done + 1) * intervalH * 3600e3) : null;
+      let scheduleAt = null;
+      if (publishMode === "schedule") {
+        nextAt += randomGapMs(gapMin, gapMax);
+        scheduleAt = new Date(nextAt);
+      }
       const r = await publishItem({ plat, target, item, publishMode, scheduleAt });
       done++;
       log(`완료 → <a href="${esc(r.link)}" target="_blank">${esc(r.title)}</a>${r.editUrl ? ` · <a href="${esc(r.editUrl)}" target="_blank">편집 화면</a>` : ""}`, "ok");
@@ -382,6 +390,12 @@ async function run() {
 
   log(`끝 — ${done}/${keywords.length}편 발행`, done ? "ok" : "err");
   $("runBtn").disabled = false; $("stopBtn").disabled = true;
+}
+
+// 최소~최대 시간 사이의 무작위 간격 (밀리초). 분 단위로 반올림해 정각 간격이 나오지 않게 합니다.
+function randomGapMs(minH, maxH) {
+  const hours = minH + Math.random() * (maxH - minH);
+  return Math.round(hours * 60) * 60000;
 }
 
 // 1단계: 글과 이미지를 만든다 (아직 발행하지 않음)

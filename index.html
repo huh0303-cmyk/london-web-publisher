@@ -83,9 +83,15 @@
             <option value="schedule">예약 발행</option>
           </select>
         </label>
-        <label id="intervalWrap" hidden>예약 간격(시간)
-          <input id="interval" type="number" min="1" value="3" />
-        </label>
+        <div id="intervalWrap" class="grid" hidden>
+          <label>예약 최소 간격(시간)
+            <input id="intervalMin" type="number" min="1" value="15" />
+          </label>
+          <label>예약 최대 간격(시간)
+            <input id="intervalMax" type="number" min="1" value="20" />
+          </label>
+          <p class="hint">누른 시각부터 시작해서, 글 한 편마다 최소~최대 사이의 무작위 간격으로 예약됩니다. 매번 같은 간격으로 올라가지 않습니다.</p>
+        </div>
       </div>
 
       <label>추가 지시 <small>(선택)</small>
