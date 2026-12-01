@@ -1,0 +1,459 @@
+{
+ "wordpress": [
+  {
+   "id": "wp_korea365",
+   "name": "Korea365",
+   "url": "https://korea365.org",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_kstudy365",
+   "name": "KStudy365",
+   "url": "https://kstudy365.com",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_oliveyoung",
+   "name": "Olive Young Korea",
+   "url": "https://oliveyoungkorea.com",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_jobkorea365",
+   "name": "Job Korea 365",
+   "url": "https://jobkorea365.com",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_kvisa365",
+   "name": "K-Visa365",
+   "url": "https://k-visa365.com",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_khealth365",
+   "name": "K-Health365",
+   "url": "https://k-health365.com",
+   "lang": "ko",
+   "group": "A"
+  },
+  {
+   "id": "wp_kskin365",
+   "name": "K-Skin365",
+   "url": "https://kskin365.com",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_ktrip365",
+   "name": "K-Trip365",
+   "url": "https://k-trip365.com",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_kfinance365",
+   "name": "K-Finance365",
+   "url": "https://kfinance365.com",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_kinsurance365",
+   "name": "Korea Insurance365",
+   "url": "https://koreainsurance365.com",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_koreataxlaw",
+   "name": "Korea Tax & Law",
+   "url": "https://koreataxnlaw.com",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_medicaltour",
+   "name": "Korea Medical Tour",
+   "url": "https://koreamedicaltour.com",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_studyinkorea",
+   "name": "Study in Korea365",
+   "url": "https://studyinkorea365.com",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_jobinkorea",
+   "name": "Job in Korea365",
+   "url": "https://jobinkorea365.com",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_kworld365",
+   "name": "K-World365",
+   "url": "https://kworld365.com",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_koreawedding",
+   "name": "Korea Wedding365",
+   "url": "https://koreawedding365.com",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_jobglobal",
+   "name": "Job Korea Global",
+   "url": "https://jobkoreaglobal.com",
+   "lang": "en",
+   "group": "A"
+  },
+  {
+   "id": "wp_kinvest365",
+   "name": "Korea Invest365",
+   "url": "https://koreainvest365.com",
+   "lang": "en",
+   "group": "B"
+  },
+  {
+   "id": "wp_krealestate",
+   "name": "Korea Real Estate365",
+   "url": "https://krealestate365.com",
+   "lang": "en",
+   "group": "B"
+  },
+  {
+   "id": "wp_kcrypto365",
+   "name": "Korea Crypto365",
+   "url": "https://koreacrypto365.com",
+   "lang": "en",
+   "group": "B"
+  },
+  {
+   "id": "wp_ktech365",
+   "name": "K-Tech365",
+   "url": "https://ktech365.com",
+   "lang": "en",
+   "group": "B"
+  },
+  {
+   "id": "wp_kieca",
+   "name": "KIECA Korea",
+   "url": "https://kieca-korea.org",
+   "lang": "ko",
+   "group": "B"
+  },
+  {
+   "id": "wp_ksa",
+   "name": "KSA Korea",
+   "url": "https://ksa-korea.org",
+   "lang": "ko",
+   "group": "B"
+  },
+  {
+   "id": "wp_sis",
+   "name": "SIS Korea",
+   "url": "https://sis-korea.com",
+   "lang": "en",
+   "group": "B"
+  },
+  {
+   "id": "wp_kikorea",
+   "name": "KI Korea",
+   "url": "https://ki-korea.com",
+   "lang": "en",
+   "group": "B"
+  },
+  {
+   "id": "wp_koreanews",
+   "name": "한국신문",
+   "url": "https://koreanews365.com",
+   "lang": "ko",
+   "group": "NEWS"
+  },
+  {
+   "id": "wp_seouljournal",
+   "name": "The Seoul Journal",
+   "url": "https://theseouljournal.com",
+   "lang": "en",
+   "group": "NEWS"
+  }
+ ],
+ "blogspot": [
+  {
+   "id": "blogger_ktrip365",
+   "name": "k-trip365",
+   "url": "https://k-trip365.blogspot.com",
+   "blogId": "5345010194652095946",
+   "lang": "en",
+   "keywordsFrom": "wp_ktrip365"
+  },
+  {
+   "id": "blogger_kworld365",
+   "name": "kworld365seoul",
+   "url": "https://kworld365seoul.blogspot.com",
+   "blogId": "5061870975921599649",
+   "lang": "en",
+   "keywordsFrom": "wp_kworld365"
+  },
+  {
+   "id": "blogger_jobkorea365",
+   "name": "jobkorea365",
+   "url": "https://jobkorea365.blogspot.com",
+   "blogId": "9124051754121584517",
+   "lang": "en",
+   "keywordsFrom": "wp_jobkorea365"
+  },
+  {
+   "id": "blogger_kstudy365",
+   "name": "kstudy365",
+   "url": "https://kstudy365.blogspot.com",
+   "blogId": "1529526209955625690",
+   "lang": "en",
+   "keywordsFrom": "wp_kstudy365"
+  },
+  {
+   "id": "blogger_kinsurance365",
+   "name": "koreainsurance365",
+   "url": "https://koreainsurance365.blogspot.com",
+   "blogId": "8888982369193041814",
+   "lang": "en",
+   "keywordsFrom": "wp_kinsurance365"
+  },
+  {
+   "id": "blogger_kfinance365",
+   "name": "kfinance365",
+   "url": "https://kfinance365.blogspot.com",
+   "blogId": "1687098888954822322",
+   "lang": "en",
+   "keywordsFrom": "wp_kfinance365"
+  },
+  {
+   "id": "blogger_medicaltour",
+   "name": "koreamedicaltour365",
+   "url": "https://koreamedicaltour365.blogspot.com",
+   "blogId": "270775542645307723",
+   "lang": "en",
+   "keywordsFrom": "wp_medicaltour"
+  },
+  {
+   "id": "blogger_kvisa365",
+   "name": "k-visa365",
+   "url": "https://k-visa365.blogspot.com",
+   "blogId": "8661782623130728248",
+   "lang": "en",
+   "keywordsFrom": "wp_kvisa365"
+  },
+  {
+   "id": "blogger_koreanews",
+   "name": "koreanews365daily",
+   "url": "https://koreanews365daily.blogspot.com",
+   "blogId": "7521251102691129954",
+   "lang": "ko",
+   "keywordsFrom": "wp_koreanews"
+  },
+  {
+   "id": "blogger_kinvest365",
+   "name": "koreainvest365",
+   "url": "https://koreainvest365.blogspot.com",
+   "blogId": "4890361213499831195",
+   "lang": "en",
+   "keywordsFrom": "wp_kinvest365"
+  },
+  {
+   "id": "blogger_oliveyoung",
+   "name": "oliveyoungkorea",
+   "url": "https://oliveyoungkorea.blogspot.com",
+   "blogId": "473506254375374117",
+   "lang": "en",
+   "keywordsFrom": "wp_oliveyoung"
+  },
+  {
+   "id": "blogger_kcrypto365",
+   "name": "koreacrypto365",
+   "url": "https://koreacrypto365.blogspot.com",
+   "blogId": "3406327845659558883",
+   "lang": "en",
+   "keywordsFrom": "wp_kcrypto365"
+  },
+  {
+   "id": "blogger_jobinkorea",
+   "name": "jobinkorea365",
+   "url": "https://jobinkorea365.blogspot.com",
+   "blogId": "3560791242887862780",
+   "lang": "en",
+   "keywordsFrom": "wp_jobinkorea"
+  },
+  {
+   "id": "blogger_koreawedding",
+   "name": "koreawedding365",
+   "url": "https://koreawedding365.blogspot.com",
+   "blogId": "2674139059432343378",
+   "lang": "en",
+   "keywordsFrom": "wp_koreawedding"
+  },
+  {
+   "id": "blogger_seouljournal",
+   "name": "theseouljournal",
+   "url": "https://theseouljournal.blogspot.com",
+   "blogId": "6946912888985634794",
+   "lang": "en",
+   "keywordsFrom": "wp_seouljournal"
+  },
+  {
+   "id": "blogger_ktech365",
+   "name": "ktech365",
+   "url": "https://ktech365.blogspot.com",
+   "blogId": "6878877615041749185",
+   "lang": "en",
+   "keywordsFrom": "wp_ktech365"
+  },
+  {
+   "id": "blogger_kieca",
+   "name": "kieca-korea",
+   "url": "https://kieca-korea.blogspot.com",
+   "blogId": "3364333636330259319",
+   "lang": "ko",
+   "keywordsFrom": "wp_kieca"
+  },
+  {
+   "id": "blogger_kikorea",
+   "name": "ki-korea",
+   "url": "https://ki-korea.blogspot.com",
+   "blogId": "2490110552890683078",
+   "lang": "en",
+   "keywordsFrom": "wp_kikorea"
+  },
+  {
+   "id": "blogger_ksa",
+   "name": "ksa-korea",
+   "url": "https://ksa-korea.blogspot.com",
+   "blogId": "4432103895513840706",
+   "lang": "ko",
+   "keywordsFrom": "wp_ksa"
+  },
+  {
+   "id": "blogger_koreataxlaw",
+   "name": "koreataxnlaw",
+   "url": "https://koreataxnlaw.blogspot.com",
+   "blogId": "8654603097966481527",
+   "lang": "en",
+   "keywordsFrom": "wp_koreataxlaw"
+  },
+  {
+   "id": "blogger_jobglobal",
+   "name": "jobkoreaglobal",
+   "url": "https://jobkoreaglobal.blogspot.com",
+   "blogId": "5264943720375052759",
+   "lang": "en",
+   "keywordsFrom": "wp_jobglobal"
+  },
+  {
+   "id": "blogger_studyinkorea",
+   "name": "studyinkorea365",
+   "url": "https://studyinkorea365.blogspot.com",
+   "blogId": "2107448954473357757",
+   "lang": "en",
+   "keywordsFrom": "wp_studyinkorea"
+  },
+  {
+   "id": "blogger_korea365",
+   "name": "korea365guide",
+   "url": "https://korea365guide.blogspot.com",
+   "blogId": "242870255610398021",
+   "lang": "en",
+   "keywordsFrom": "wp_korea365"
+  },
+  {
+   "id": "blogger_sis",
+   "name": "sis-korea",
+   "url": "https://sis-korea.blogspot.com",
+   "blogId": "6436826795706658249",
+   "lang": "en",
+   "keywordsFrom": "wp_sis"
+  },
+  {
+   "id": "blogger_krealestate",
+   "name": "krealestate365",
+   "url": "https://krealestate365.blogspot.com",
+   "blogId": "6980941479069687285",
+   "lang": "en",
+   "keywordsFrom": "wp_krealestate"
+  },
+  {
+   "id": "blogger_khealth365",
+   "name": "k-health365",
+   "url": "https://k-health365.blogspot.com",
+   "blogId": "8294304371132383961",
+   "lang": "ko",
+   "keywordsFrom": "wp_khealth365"
+  },
+  {
+   "id": "blogger_kskin365",
+   "name": "skin.k-health365.com",
+   "url": "https://skin.k-health365.com",
+   "blogId": "7354545101201355815",
+   "lang": "en",
+   "keywordsFrom": "wp_kskin365"
+  },
+  {
+   "id": "blogger_kwellness_lab",
+   "name": "glow.k-health365.com",
+   "url": "https://glow.k-health365.com",
+   "blogId": "4456888951628869767",
+   "lang": "ko",
+   "keywordsFrom": "wp_khealth365"
+  },
+  {
+   "id": "blogger_kmedical_job_center",
+   "name": "k-health365-edu",
+   "url": "https://k-health365-edu.blogspot.com",
+   "blogId": "3205814823967421343",
+   "lang": "ko",
+   "keywordsFrom": "wp_khealth365"
+  },
+  {
+   "id": "blogger_korea_life_support365",
+   "name": "korea-life-support365",
+   "url": "https://korea-life-support365.blogspot.com",
+   "blogId": "2531035487222435079",
+   "lang": "ko",
+   "keywordsFrom": "wp_koreanews"
+  },
+  {
+   "id": "blogger_koreamedicaltour1",
+   "name": "koreamedicaltour1",
+   "url": "https://koreamedicaltour1.blogspot.com",
+   "blogId": "2234527810530371008",
+   "lang": "en",
+   "keywordsFrom": "wp_medicaltour"
+  },
+  {
+   "id": "blogger_kworld365_kpop",
+   "name": "kworld365",
+   "url": "https://kworld365.blogspot.com",
+   "blogId": "3683978748331752523",
+   "lang": "en",
+   "keywordsFrom": "wp_kworld365"
+  },
+  {
+   "id": "blogger_seoul_intl_school_guide",
+   "name": "seoulintlschoolguide",
+   "url": "https://seoulintlschoolguide.blogspot.com",
+   "blogId": "8077962392257357260",
+   "lang": "en",
+   "keywordsFrom": "wp_sis"
+  }
+ ]
+}

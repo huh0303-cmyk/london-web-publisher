@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>런던 딸깍 발행기 (블로그스팟)</title>
+  <title>런던 딸깍 발행기</title>
   <link rel="stylesheet" href="app.css" />
 </head>
 <body>
   <header>
-    <h1>런던 딸깍 발행기 · 블로그스팟</h1>
+    <h1>런던 딸깍 발행기</h1>
     <nav>
       <button class="tab active" data-tab="publish">발행</button>
       <button class="tab" data-tab="history">발행 기록</button>
@@ -22,22 +22,47 @@
     </div>
 
     <section id="publish" class="panel active">
-      <div class="actions">
-        <button id="loginBtn" class="ghost">구글 로그인</button>
+      <div class="grid">
+        <label>① 발행할 곳
+          <select id="platform">
+            <option value="wp">워드프레스</option>
+            <option value="blogspot">블로그스팟</option>
+          </select>
+        </label>
+        <label>사이트 선택
+          <select id="target"></select>
+        </label>
+      </div>
+
+      <div id="blogspotBox" class="actions" hidden>
+        <button id="loginBtn" class="ghost">구글 로그인 (블로그스팟 발행용)</button>
         <span id="loginState" class="hint">로그인 필요</span>
       </div>
 
       <div class="grid">
-        <label>① 블로그
-          <select id="blogSelect"><option value="">로그인 후 선택</option></select>
-        </label>
         <label>글 형식
           <select id="preset"></select>
         </label>
+        <label>어조
+          <select id="tone">
+            <option>친근한 정보형</option>
+            <option>전문가 리뷰형</option>
+            <option>담백한 설명형</option>
+          </select>
+        </label>
       </div>
 
-      <label>② 주제 키워드 <small>(한 줄에 하나씩 — 여러 줄이면 줄마다 한 편씩)</small>
-        <textarea id="keywords" rows="5" placeholder="예) 런던 여행 3박4일 코스&#10;런던 지하철 오이스터 카드 사용법"></textarea>
+      <h2>② 주제 고르기 <small>(목록에서 체크하세요. 여러 개 가능)</small></h2>
+      <div class="actions">
+        <select id="kwCat" class="kwcat"></select>
+        <button id="kwAll" class="ghost">보이는 주제 전체 선택</button>
+        <button id="kwNone" class="ghost">선택 해제</button>
+        <span id="kwCount" class="hint"></span>
+      </div>
+      <div id="kwList" class="kwlist"></div>
+
+      <label>목록에 없는 주제 직접 추가 <small>(선택 — 쉼표로 여러 개 구분)</small>
+        <input id="kwExtra" type="text" placeholder="필요할 때만 입력" />
       </label>
 
       <div class="grid">
@@ -49,13 +74,6 @@
             <option value="1500">1,500</option>
             <option value="2500" selected>2,500</option>
             <option value="4000">4,000</option>
-          </select>
-        </label>
-        <label>어조
-          <select id="tone">
-            <option>친근한 정보형</option>
-            <option>전문가 리뷰형</option>
-            <option>담백한 설명형</option>
           </select>
         </label>
         <label>발행 방식
@@ -82,7 +100,7 @@
       </div>
 
       <div id="reviews"></div>
-      <p class="hint">블로그스팟 글에는 '검색 설명(메타 설명)'을 API로 넣을 수 없어서, 발행 후 블로그스팟 편집 화면에서 직접 입력해야 합니다. 로그에 글 편집 주소가 함께 표시됩니다.</p>
+      <p class="hint">블로그스팟 글에는 '검색 설명(메타 설명)'을 API로 넣을 수 없어서, 발행 후 편집 화면에서 직접 입력해야 합니다. 로그에 편집 주소가 표시됩니다.</p>
 
       <ol id="log" class="log"></ol>
     </section>
@@ -91,7 +109,7 @@
       <div class="actions"><button id="clearHistory" class="ghost">기록 지우기</button></div>
       <p class="hint">기록은 이 브라우저에만 저장됩니다.</p>
       <table>
-        <thead><tr><th>시간</th><th>블로그</th><th>제목</th><th>상태</th><th>작업자</th></tr></thead>
+        <thead><tr><th>시간</th><th>사이트</th><th>제목</th><th>상태</th><th>작업자</th></tr></thead>
         <tbody id="historyBody"></tbody>
       </table>
     </section>
@@ -101,6 +119,22 @@
       <label>이름 (발행 기록에 남음)
         <input id="workerName" type="text" placeholder="예) 김직원" />
       </label>
+
+      <h2>워드프레스 사이트 비밀번호</h2>
+      <p class="hint">사이트를 고르고 워드프레스 아이디와 <b>응용 프로그램 비밀번호</b>를 한 번씩 넣으세요. 저장된 사이트에는 ✔ 표시가 붙습니다.</p>
+      <div class="grid">
+        <label>사이트 선택
+          <select id="wpSite"></select>
+        </label>
+        <label>워드프레스 아이디
+          <input id="wpUser" type="text" />
+        </label>
+        <label>응용 프로그램 비밀번호
+          <input id="wpPass" type="password" placeholder="xxxx xxxx xxxx xxxx" />
+        </label>
+      </div>
+      <div class="actions"><button id="wpSave" class="primary">이 사이트 저장</button></div>
+      <div id="wpStatus" class="wpstatus"></div>
 
       <h2>구글 (블로그스팟)</h2>
       <p class="hint">구글 클라우드에서 만든 <b>OAuth 클라이언트 ID</b>를 넣으세요. (비밀번호 아님)</p>
@@ -132,7 +166,7 @@
       </div>
 
       <h2>이미지</h2>
-      <p class="hint">블로그스팟은 이미지를 직접 올릴 수 없어서, 만든 이미지를 <b>워드프레스 사이트의 미디어 라이브러리</b>에 올리고 그 주소를 씁니다. 아래 워드프레스 사이트 하나를 지정하세요.</p>
+      <p class="hint">이미지를 만들 AI 키를 넣으세요. 블로그스팟에 발행할 때는 이미지를 아래에서 고른 <b>워드프레스 사이트의 미디어 라이브러리</b>에 올려서 씁니다.</p>
       <div class="grid">
         <label>이미지 제공자
           <select id="imageProvider">
@@ -152,27 +186,19 @@
             <option value="1024x1024">1024×1024 (정사각)</option>
           </select>
         </label>
-      </div>
-      <div class="grid">
-        <label>이미지 호스트 사이트 주소
-          <input id="hostUrl" type="url" placeholder="https://korea365.org" />
-        </label>
-        <label>워드프레스 사용자명
-          <input id="hostUser" type="text" />
-        </label>
-        <label>응용 프로그램 비밀번호
-          <input id="hostPass" type="password" placeholder="xxxx xxxx xxxx xxxx" />
+        <label>블로그스팟용 이미지 보관 사이트
+          <select id="imageHost"></select>
         </label>
       </div>
 
       <div class="actions"><button id="saveSettings" class="primary">설정 저장</button></div>
 
       <h2>직원에게 배포</h2>
-      <p class="hint">설정을 파일로 내보내 다른 PC에서 가져오기 하면 같은 설정이 들어갑니다. 키가 들어 있으니 메신저 공개방에 올리지 마세요.</p>
+      <p class="hint">설정을 파일로 내보내 다른 PC에서 가져오기 하면 같은 설정이 들어갑니다. 파일에 키가 들어 있으니 메신저 공개방에 올리지 마세요.</p>
       <div class="actions">
         <button id="exportSettings" class="ghost">설정 내보내기</button>
         <label class="ghost filebtn">설정 가져오기 <input id="importSettings" type="file" accept="application/json" hidden /></label>
-        <label class="check"><input id="exportWithKeys" type="checkbox" /> AI 키도 함께 내보내기</label>
+        <label class="check"><input id="exportWithKeys" type="checkbox" /> AI 키와 워드프레스 비밀번호도 함께 내보내기</label>
       </div>
     </section>
   </main>

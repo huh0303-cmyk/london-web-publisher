@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 :root {
   --bg: #f6f7f9; --card: #fff; --text: #1d2327; --muted: #646970;
   --line: #dcdcde; --main: #2271b1; --main-dark: #135e96; --ok: #00a32a; --err: #d63638;
@@ -51,5 +52,12 @@ td a { color: var(--main); }
 .preview { max-height: 360px; overflow: auto; border: 1px solid var(--line); padding: 12px; border-radius: 6px; margin-top: 8px; background: #fafafa; }
 .ok-text { color: var(--ok); font-weight: 600; }
 .warn { background: #fcf0d4; border: 1px solid #dba617; color: #6b4a00; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; }
+.kwcat { width: auto; min-width: 200px; }
+.kwlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px 12px; max-height: 300px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-bottom: 14px; background: #fafafa; }
+.kwitem { flex-direction: row; align-items: center; gap: 6px; font-weight: 400; margin: 0; }
+.kwitem input { width: auto; }
+.wpstatus { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 16px; }
+.wpchip { font-size: 12px; padding: 3px 8px; border-radius: 12px; border: 1px solid var(--line); color: var(--muted); }
+.wpchip.on { border-color: var(--ok); color: var(--ok); }
 .code { display: inline-block; background: #f0f0f1; padding: 4px 8px; border-radius: 4px; word-break: break-all; font-size: 12px; margin-top: 4px; }
 .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1d2327; color: #fff; padding: 10px 20px; border-radius: 8px; }
