@@ -35,15 +35,24 @@ test("blocks soft-404 seoulmall URL and allows verified seoulshop URL", () => {
   assert.equal(isAllowedAffiliateUrl("http://insecure.example.com", catalog), false);
 });
 
-test("injects Korean Coupang/SeoulShop affiliate block with KFTC disclosure and sponsored rel", () => {
-  const site = sites.wordpress.find((s) => s.id === "wp_khealth365");
-  const html = appendAffiliateToHtml("<p>본문</p>", { site, keyword: "건강관리", catalog });
+test("injects Korean Coupang/SeoulShop affiliate block with KFTC disclosure and sponsored rel on eligible Korean site", () => {
+  const site = sites.wordpress.find((s) => s.id === "wp_kieca");
+  const html = appendAffiliateToHtml("<p>본문</p>", { site, keyword: "한국 유학 생활필수품", catalog });
   assert.ok(html.includes("https://influencers.coupang.com/s/seoulshop"));
   assert.ok(html.includes("쿠팡 파트너스 활동의 일환"));
   assert.ok(html.includes('rel="sponsored nofollow noopener"'));
   assert.equal(html.includes("seoulmall"), false);
   // Idempotent: second call must not duplicate
-  assert.equal(appendAffiliateToHtml(html, { site, keyword: "건강관리", catalog }), html);
+  assert.equal(appendAffiliateToHtml(html, { site, keyword: "한국 유학 생활필수품", catalog }), html);
+});
+
+test("excludes sensitive categories (medical, legal, visa, politics) from product affiliate insertion per TASK-20261203-PLANNER-001", () => {
+  for (const id of ["wp_medicaltour", "wp_khealth365", "wp_koreataxlaw", "wp_kvisa365", "wp_seouljournal", "wp_koreanews"]) {
+    const s = sites.wordpress.find((x) => x.id === id);
+    assert.equal(buildAffiliateBlock({ site: s, keyword: "guide", catalog }), "", `Expected exclusion for ${id}`);
+  }
+  const generalSite = sites.wordpress.find((x) => x.id === "wp_kieca");
+  assert.equal(buildAffiliateBlock({ site: generalSite, keyword: "F-4 비자 연장 절차", catalog }), "", "Sensitive keyword must also be excluded");
 });
 
 test("injects English Trip.com + SeoulShop affiliate block with FTC disclosure for K-Trip365", () => {

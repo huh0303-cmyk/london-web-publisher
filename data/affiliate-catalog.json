@@ -105,12 +105,18 @@
     "wp_korea365": "travel",
     "wp_oliveyoung": "beauty",
     "wp_kskin365": "beauty",
-    "wp_khealth365": "health",
-    "wp_medicaltour": "health",
     "wp_ktech365": "digital",
-    "wp_koreanews": "news_no_affiliate",
-    "wp_seouljournal": "news_no_affiliate"
+    "wp_khealth365": "sensitive_no_product_affiliate",
+    "wp_medicaltour": "sensitive_no_product_affiliate",
+    "wp_koreataxlaw": "sensitive_no_product_affiliate",
+    "wp_kvisa365": "sensitive_no_product_affiliate",
+    "wp_koreanews": "sensitive_no_product_affiliate",
+    "wp_seouljournal": "sensitive_no_product_affiliate"
   },
+  "sensitive_keyword_patterns": [
+    "의료", "병원", "시술", "치료", "처방", "약물", "법률", "소송", "세법", "비자", "출입국", "국회", "정치", "선거",
+    "medical", "surgery", "clinic", "hospital", "prescription", "lawsuit", "legal", "tax law", "visa", "immigration", "politics", "election"
+  ],
   "disclosures": {
     "ko": {
       "coupang": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",

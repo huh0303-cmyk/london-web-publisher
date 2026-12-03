@@ -90,7 +90,13 @@ export function jaccardSimilarity(setA, setB) {
 
 export function checkAffiliateCompliance(html, site) {
   const raw = String(html || "");
-  const isNews = ["wp_koreanews", "wp_seouljournal", "blogger_koreanews", "blogger_seouljournal"].includes(site.id);
+  const isExempt = [
+    "wp_koreanews", "wp_seouljournal", "blogger_koreanews", "blogger_seouljournal",
+    "wp_medicaltour", "blogger_medicaltour", "blogger_koreamedicaltour1",
+    "wp_khealth365", "blogger_khealth365", "blogger_kwellness_lab", "blogger_kmedical_job_center",
+    "wp_koreataxlaw", "blogger_koreataxlaw",
+    "wp_kvisa365", "blogger_kvisa365",
+  ].includes(site.id);
   const hasCoupang = /link\.coupang\.com\/a\/|influencers\.coupang\.com\/s\/seoulshop/i.test(raw);
   const hasBlockedSeoulmall = /influencers\.coupang\.com\/s\/seoulmall/i.test(raw);
   const hasTrip = /trip\.com\/t\//i.test(raw);
@@ -101,12 +107,12 @@ export function checkAffiliateCompliance(html, site) {
 
   const issues = [];
   if (hasBlockedSeoulmall) issues.push("BLOCKED_SOFT404_SEOULMALL_LINK");
-  if (!isNews && !hasCoupang && !hasTrip) issues.push("MISSING_AFFILIATE_LINK");
+  if (!isExempt && !hasCoupang && !hasTrip) issues.push("MISSING_AFFILIATE_LINK");
   if ((hasCoupang || hasTrip) && !hasDisclosure) issues.push("MISSING_AFFILIATE_DISCLOSURE");
   if ((hasCoupang || hasTrip) && !hasSponsoredRel) issues.push("MISSING_SPONSORED_REL");
 
   return {
-    isNews,
+    isExempt,
     hasCoupang,
     hasTrip,
     hasBlockedSeoulmall,
