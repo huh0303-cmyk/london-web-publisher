@@ -1,0 +1,58 @@
+{
+  "engine": "pinokio-qwen3-tts",
+  "pinokio_app_id": "Qwen3-TTS-Pinokio",
+  "default_base_url": "http://127.0.0.1:7860",
+  "model_type": "CustomVoice",
+  "model_size": "1.7B",
+  "consistency_policy": "Select one voice randomly per videoId from the 6 low-pitched voices (3 male, 3 female) and lock speaker + instruct + seed across all narration segments of that video. Political original speech segments MUST preserve original audio without TTS overwrite.",
+  "voices": [
+    {
+      "id": "male_low_1",
+      "gender": "male",
+      "register": "low_baritone",
+      "speaker": "Ryan",
+      "seed": 4101,
+      "instruct": "Deep calm baritone male narrator, steady authoritative pacing, warm low resonance, clear diction"
+    },
+    {
+      "id": "male_low_2",
+      "gender": "male",
+      "register": "low_baritone",
+      "speaker": "Eric",
+      "seed": 4102,
+      "instruct": "Warm low-pitched male narrator, crisp broadcast diction, composed documentary cadence"
+    },
+    {
+      "id": "male_low_3",
+      "gender": "male",
+      "register": "low_baritone",
+      "speaker": "Aiden",
+      "seed": 4103,
+      "instruct": "Rich resonant low male voice, clear articulation, measured editorial storytelling tempo"
+    },
+    {
+      "id": "female_low_1",
+      "gender": "female",
+      "register": "low_alto",
+      "speaker": "Sohee",
+      "seed": 5101,
+      "instruct": "Calm low-pitched alto female narrator, trustworthy clear Korean and multilingual diction, steady pace"
+    },
+    {
+      "id": "female_low_2",
+      "gender": "female",
+      "register": "low_alto",
+      "speaker": "Serena",
+      "seed": 5102,
+      "instruct": "Deep warm alto female voice, composed editorial narration, smooth articulate pacing"
+    },
+    {
+      "id": "female_low_3",
+      "gender": "female",
+      "register": "low_alto",
+      "speaker": "Vivian",
+      "seed": 5103,
+      "instruct": "Low-register poised female documentary voice, crisp pronunciation, unhurried rhythm"
+    }
+  ]
+}

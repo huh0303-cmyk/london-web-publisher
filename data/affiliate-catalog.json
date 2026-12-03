@@ -1,0 +1,128 @@
+{
+  "verified_at_kst": "2026-12-03T13:15:00+09:00",
+  "owner_affiliate_ids": {
+    "coupang_lptag": "AF9158838",
+    "trip_alliance_id": "10219532",
+    "trip_sid": "334974956"
+  },
+  "blocked_urls": [
+    {
+      "url": "https://influencers.coupang.com/s/seoulmall",
+      "reason": "HTTP 200 soft-404 confirmed on 2026-12-03 (20,706 bytes, contains '찾을 수 없', 0 collections)"
+    }
+  ],
+  "storefront": {
+    "id": "seoulshop_main",
+    "name": "SeoulShop (Beyond BTS, discover Korea)",
+    "url": "https://influencers.coupang.com/s/seoulshop",
+    "provider": "coupang_influencer",
+    "verified_status": "LIVE_HTTP_200_VERIFIED",
+    "verified_at": "2026-12-03",
+    "tracking_id": "AF9158838",
+    "collections": ["K-Beauty", "K-Health", "K-Life", "K-Hotels", "K-Digitals"]
+  },
+  "generic_links": {
+    "coupang_home": {
+      "id": "coupang_home_af9158838",
+      "provider": "coupang_partners",
+      "url": "https://link.coupang.com/a/ihRMHfQzKf",
+      "tracking_id": "AF9158838",
+      "verified_at": "2026-12-03",
+      "cta": {
+        "ko": "쿠팡에서 관련 상품 둘러보기",
+        "en": "Browse Korea Essentials on Coupang",
+        "ja": "クーパンで韓国アイテムを見る"
+      }
+    },
+    "trip_home": {
+      "id": "trip_com_home",
+      "provider": "trip_com",
+      "url": "https://www.trip.com/t/KwZ0AV4s0X2",
+      "tracking_id": "Allianceid=10219532&SID=334974956",
+      "verified_at": "2026-12-03",
+      "cta": {
+        "ko": "트립닷컴에서 한국 여행 특가 확인하기",
+        "en": "Check Korea Travel Deals on Trip.com",
+        "ja": "Trip.comで韓国旅行のお得プランを見る"
+      }
+    },
+    "trip_hotel": {
+      "id": "trip_com_seoul_hotel",
+      "provider": "trip_com",
+      "url": "https://www.trip.com/t/aQYZrw101X2",
+      "tracking_id": "Allianceid=10219532&SID=334974956&trip_sub1=ktrip365_hotel",
+      "verified_at": "2026-12-03",
+      "cta": {
+        "ko": "서울 인기 호텔 최저가 비교하기 (Trip.com)",
+        "en": "Compare Top Seoul Hotels on Trip.com",
+        "ja": "ソウル人気ホテルの最安値を比較 (Trip.com)"
+      }
+    },
+    "trip_tour": {
+      "id": "trip_com_seoul_tour",
+      "provider": "trip_com",
+      "url": "https://www.trip.com/t/gLWOuLU01X2",
+      "tracking_id": "Allianceid=10219532&SID=334974956&trip_sub1=ktrip365_tour",
+      "verified_at": "2026-12-03",
+      "cta": {
+        "ko": "서울 투어·입장권 예약하기 (Trip.com)",
+        "en": "Book Seoul Tours & Tickets on Trip.com",
+        "ja": "ソウルツアー・チケットを予約 (Trip.com)"
+      }
+    }
+  },
+  "verified_products": [
+    {
+      "id": "ktrip02",
+      "category": "K-Beauty",
+      "title_ko": "한국 선크림 SPF50+ PA++++ 50ml",
+      "title_en": "Korean Daily Sunscreen SPF50+ PA++++ (50ml)",
+      "url": "https://link.coupang.com/a/inHM3dxbMW",
+      "tracking_id": "AF9158838",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "id": "ktrip03",
+      "category": "K-Beauty",
+      "title_ko": "PDRN + EGF 리바이탈라이징 수분크림 50ml",
+      "title_en": "Korean PDRN + EGF Revitalizing Cream (50ml)",
+      "url": "https://link.coupang.com/a/inHOv8zbUa",
+      "tracking_id": "AF9158838",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "id": "ktrip04",
+      "category": "K-Beauty",
+      "title_ko": "순수 비타민C 15 미백 세럼 30ml",
+      "title_en": "Korean Pure Vitamin C 15 Brightening Serum (30ml)",
+      "url": "https://link.coupang.com/a/inHPVhsy1k",
+      "tracking_id": "AF9158838",
+      "verified_at": "2026-12-03"
+    }
+  ],
+  "site_category_map": {
+    "wp_ktrip365": "travel",
+    "wp_korea365": "travel",
+    "wp_oliveyoung": "beauty",
+    "wp_kskin365": "beauty",
+    "wp_khealth365": "health",
+    "wp_medicaltour": "health",
+    "wp_ktech365": "digital",
+    "wp_koreanews": "news_no_affiliate",
+    "wp_seouljournal": "news_no_affiliate"
+  },
+  "disclosures": {
+    "ko": {
+      "coupang": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "travel": "이 포스팅에는 제휴 링크(Trip.com 및 쿠팡 파트너스)가 포함되어 있으며, 예약·구매 시 일정액의 수수료를 제공받을 수 있습니다."
+    },
+    "en": {
+      "coupang": "Affiliate Disclosure: This article contains Coupang Partners / SeoulShop affiliate links. We may earn a small commission at no extra cost to you.",
+      "travel": "Affiliate Disclosure: This article contains affiliate links (Trip.com and Coupang Partners / SeoulShop). We may earn a commission on qualifying bookings or purchases at no extra cost to you."
+    },
+    "ja": {
+      "coupang": "【PR】本記事にはアフィリエイトリンク（Coupang Partners / SeoulShop）が含まれており、購入により紹介料を受け取る場合があります。",
+      "travel": "【PR】本記事にはアフィリエイトリンク（Trip.com・Coupang Partners）が含まれており、予約・購入により紹介料を受け取る場合があります。"
+    }
+  }
+}
