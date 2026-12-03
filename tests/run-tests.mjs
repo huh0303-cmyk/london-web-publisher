@@ -13,6 +13,7 @@ import {
   selectLockedVoice,
   validateShortsCompliance,
 } from "../lib/shorts-pipeline.js";
+import { auditPosts } from "../agents/qa-swarm.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -126,6 +127,40 @@ test("politics short enforces original audio preservation and holds Meta during 
   assert.equal(plan.jobs.find((j) => j.platform === "threads").status, "HELD_ASIDE_META_AUDIT");
   assert.equal(plan.jobs.find((j) => j.platform === "tiktok").status, "BLOCKED_MISSING_TIKTOK_OAUTH");
   assert.equal(plan.jobs.find((j) => j.platform === "youtube_shorts").status, "READY_FOR_PRIVATE_OR_APPROVED_UPLOAD");
+});
+
+test("QA swarm detects duplicate images, near-duplicate body, language leak, missing affiliate disclosure, and soft-404 seoulmall", () => {
+  const repeatedParagraph = "Seoul subway transfer guide covers climate card pricing, airport railroad schedules, station accessibility, and mobile payment options across central districts in detail. ".repeat(6);
+  const report = auditPosts([
+    {
+      siteId: "blogger_ktrip365",
+      siteName: "k-trip365",
+      lang: "en",
+      title: "Seoul Subway Guide",
+      url: "https://k-trip365.blogspot.com/1",
+      publishedAt: "2026-12-03",
+      html: `<p>${repeatedParagraph}</p><img src="https://cdn.example.com/s1600/seoul-metro.jpg" alt="Seoul metro"/><a href="https://influencers.coupang.com/s/seoulshop" rel="sponsored nofollow noopener">SeoulShop</a><p>Affiliate Disclosure: We may earn a commission.</p>`,
+    },
+    {
+      siteId: "blogger_korea365",
+      siteName: "korea365guide",
+      lang: "en",
+      title: "Seoul Subway Guide",
+      url: "https://korea365guide.blogspot.com/2",
+      publishedAt: "2026-12-03",
+      html: `<p>${repeatedParagraph} 한국어 문장이 영문 글에 섞여 들어감 테스트</p><img src="https://cdn.example.com/w640-h400/seoul-metro.jpg" alt=""/><a href="https://influencers.coupang.com/s/seoulmall">Broken</a>`,
+    },
+  ]);
+  assert.equal(report.totalPostsChecked, 2);
+  assert.equal(report.cleanPosts, 1);
+  assert.equal(report.flaggedPosts, 1);
+  const issues = report.findings[1].issues;
+  assert.ok(issues.includes("DUPLICATE_TITLE_CROSS_SITE"));
+  assert.ok(issues.includes("DUPLICATE_IMAGE_CROSS_SITE"));
+  assert.ok(issues.includes("MISSING_IMAGE_ALT"));
+  assert.ok(issues.includes("BLOCKED_SOFT404_SEOULMALL_LINK"));
+  assert.ok(issues.some((i) => i.startsWith("NEAR_DUPLICATE_BODY_CROSS_SITE")));
+  assert.ok(issues.some((i) => i.startsWith("LANGUAGE_MISMATCH_KO_IN_EN")));
 });
 
 console.log(`\nALL ${passed} TESTS PASSED.`);
