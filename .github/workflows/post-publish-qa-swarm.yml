@@ -1,0 +1,60 @@
+name: Post-Publish QA Swarm (Blogspot 33 + WordPress 22 + Affiliate Guard)
+
+on:
+  schedule:
+    - cron: "15 */3 * * *" # Every 3 hours (24/7 cloud, local PC independent)
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Target QA agent scope (all, blogspot, wordpress)
+        required: false
+        default: all
+        type: choice
+        options: [all, blogspot, wordpress]
+      per_site:
+        description: Recent posts to inspect per site
+        required: false
+        default: "3"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-swarm-${{ inputs.platform || 'all' }}
+  cancel-in-progress: false
+
+jobs:
+  qa-blogspot-33:
+    if: ${{ github.event_name == 'schedule' || inputs.platform == 'all' || inputs.platform == 'blogspot' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Blogspot 33 QA Agent (duplicate image/body, language, Coupang/SeoulShop)
+        run: node agents/qa-swarm.mjs --platform=blogspot --per-site=${{ inputs.per_site || '3' }} --out=qa-blogspot-33-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-blogspot-33-report
+          path: qa-blogspot-33-report.json
+
+  qa-wordpress-22:
+    if: ${{ github.event_name == 'schedule' || inputs.platform == 'all' || inputs.platform == 'wordpress' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run WordPress QA Agent (duplicate image/body, SSL, language, Coupang/SeoulShop)
+        run: node agents/qa-swarm.mjs --platform=wordpress --per-site=${{ inputs.per_site || '3' }} --out=qa-wordpress-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-wordpress-report
+          path: qa-wordpress-report.json

@@ -1,0 +1,103 @@
+{
+  "version": "1.0.0",
+  "updated_at_kst": "2026-12-03T14:05:00+09:00",
+  "command_chain": {
+    "planner": "ChatGPT (기획실장 — 쿠팡/서울샵 전사 정책 및 작업 지시 발행)",
+    "tech": "Antigravity (기술실장 — QA 스웜 엔진 개발·장애 수리·GitHub Actions 배치)",
+    "ops": "Aside (운영실장 — 계정·OAuth·스토어프론트 브라우저 운영)"
+  },
+  "agents": [
+    {
+      "id": "agent-qa-blogspot-33",
+      "name": "Blogspot 33 품질 감시 에이전트",
+      "platform": "blogspot",
+      "scope_count": 33,
+      "runtime": "GitHub Actions (24/7 cloud, local PC independent) + local CLI",
+      "schedule_cron": "15 */3 * * *",
+      "isolation": "per-blog independent check (one blog error never stops other 32 blogs)",
+      "checks": [
+        "duplicate_title_within_site",
+        "duplicate_title_cross_site",
+        "duplicate_image_within_site",
+        "duplicate_image_cross_site",
+        "near_duplicate_body_shingle_similarity",
+        "missing_image_or_missing_alt",
+        "english_site_korean_leak_check",
+        "body_length_and_truncation_check",
+        "coupang_seoulshop_link_and_disclosure_check",
+        "blocked_soft404_seoulmall_check"
+      ],
+      "auto_escalation": "london-hub/outbox/to-chatgpt-planner/from-tech-antigravity/"
+    },
+    {
+      "id": "agent-qa-wordpress-22",
+      "name": "WordPress 활성 22사이트 품질 감시 에이전트",
+      "platform": "wordpress",
+      "scope_count": 22,
+      "runtime": "GitHub Actions (24/7 cloud) + local CLI",
+      "schedule_cron": "25 */3 * * *",
+      "isolation": "per-site independent check (REST API timeout/SSL failure isolated)",
+      "checks": [
+        "http_ssl_reachability",
+        "missing_featured_media",
+        "duplicate_title_within_site",
+        "duplicate_image_within_and_cross_site",
+        "near_duplicate_body_shingle_similarity",
+        "english_site_korean_leak_check",
+        "coupang_seoulshop_link_and_disclosure_check",
+        "blocked_soft404_seoulmall_check"
+      ],
+      "auto_escalation": "london-hub/outbox/to-chatgpt-planner/from-tech-antigravity/"
+    },
+    {
+      "id": "agent-qa-youtube-24",
+      "name": "YouTube 24채널 품질·저작권·음성 감시 에이전트",
+      "platform": "youtube",
+      "scope_count": 24,
+      "runtime": "GitHub Actions (24/7 cloud) + local Pinokio Qwen3-TTS verifier",
+      "schedule_cron": "35 */6 * * *",
+      "isolation": "per-channel independent check",
+      "checks": [
+        "oauth_token_health",
+        "public_playability_verification",
+        "cc0_ccby_kogl1_license_and_attribution",
+        "portrait_publicity_rights_guard",
+        "politics_original_audio_and_context_guard",
+        "pinokio_qwen3_tts_voice_consistency_within_video",
+        "affiliate_disclosure_and_shopping_tag_check"
+      ],
+      "auto_escalation": "london-hub/outbox/to-chatgpt-planner/from-tech-antigravity/"
+    },
+    {
+      "id": "agent-qa-sns-meta-tiktok",
+      "name": "SNS(Meta 15 / TikTok 2) 품질 감시 에이전트",
+      "platform": "sns",
+      "scope_count": 17,
+      "status": "HELD_PENDING_ASIDE_META_AUDIT_AND_TIKTOK_OAUTH",
+      "runtime": "GitHub Actions (activates after Aside Meta audit & OAuth reconnect)",
+      "isolation": "per-account independent check (zero account mutation)",
+      "checks": [
+        "read_only_publication_receipt_check",
+        "caption_disclosure_compliance",
+        "commercial_music_license_check"
+      ],
+      "auto_escalation": "london-hub/handoff/tech-to-ops/"
+    },
+    {
+      "id": "agent-qa-affiliate-guardian",
+      "name": "쿠팡 파트너스 · 서울샵(쿠팡 몰스) 전사 링크·고지 감시 에이전트",
+      "platform": "all_content",
+      "scope_count": 55,
+      "runtime": "GitHub Actions (24/7 cloud) + pre-publish hook in london-web-publisher",
+      "schedule_cron": "45 */6 * * *",
+      "policy_owner": "ChatGPT 기획실장 지시서 기반 동적 설정 (london-hub/inbox/to-tech-antigravity/)",
+      "checks": [
+        "storefront_live_not_soft404",
+        "coupang_lptag_af9158838_tracking_preserved",
+        "rel_sponsored_nofollow_noopener",
+        "multilingual_disclosure_present",
+        "newsroom_exemption_respected"
+      ]
+    }
+  ]
+}

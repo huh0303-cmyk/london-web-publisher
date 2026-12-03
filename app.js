@@ -3,6 +3,7 @@ import * as wp from "./lib/wp.js";
 import { generatePost } from "./lib/claude.js";
 import { generateImage } from "./lib/image.js";
 import { PRESETS } from "./lib/presets.js";
+import { appendAffiliateToHtml } from "./lib/affiliate.js";
 
 const $ = (id) => document.getElementById(id);
 const APP_IDS = ["london-web-publisher", "london-web-blogspot"];
@@ -11,7 +12,7 @@ const SETTING_FIELDS = ["workerName", "googleClientId", "claudeKey", "claudeMode
 const SECRET_FIELDS = ["claudeKey", "openaiKey", "geminiKey"];
 
 let settings = {};            // 설정 (wp: { [사이트id]: { user, pass } } 포함)
-let DATA = { wordpress: [], blogspot: [], keywords: {} };
+let DATA = { wordpress: [], blogspot: [], keywords: {}, affiliateCatalog: null };
 let session = null;           // 블로그스팟 구글 로그인 { token, expiresAt }
 let selected = [];            // 고른 주제 (순서 유지)
 let stopRequested = false;
@@ -53,13 +54,14 @@ function log(msg, cls = "") {
   $("log").scrollTop = $("log").scrollHeight;
 }
 
-// ---------- 사이트 목록 (data/sites.json, data/keywords.json) ----------
+// ---------- 사이트 목록 (data/sites.json, data/keywords.json, data/affiliate-catalog.json) ----------
 async function loadData() {
-  const [sites, keywords] = await Promise.all([
+  const [sites, keywords, affiliateCatalog] = await Promise.all([
     fetch("data/sites.json").then((r) => r.json()),
     fetch("data/keywords.json").then((r) => r.json()),
+    fetch("data/affiliate-catalog.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ]);
-  DATA = { wordpress: sites.wordpress, blogspot: sites.blogspot, keywords };
+  DATA = { wordpress: sites.wordpress, blogspot: sites.blogspot, keywords, affiliateCatalog };
 }
 
 const wpSiteById = (id) => DATA.wordpress.find((s) => s.id === id);
@@ -253,8 +255,8 @@ async function makeImage(site, post, idx) {
   return { id: media.id, url: media.url, alt };
 }
 
-// 본문의 [[IMAGE_n]] 자리에 이미지 넣기 (이미지가 없으면 자리만 비움)
-function buildHtml(post, images) {
+// 본문의 [[IMAGE_n]] 자리에 이미지 넣기 + 검증된 제휴 링크·언어별 광고 고지 자동 추가
+function buildHtml(post, images, { target, keyword } = {}) {
   let html = post.content_html;
   images.forEach((img, idx) => {
     const marker = `[[IMAGE_${idx + 1}]]`;
@@ -264,7 +266,8 @@ function buildHtml(post, images) {
     if (html.includes(marker)) html = html.split(marker).join(fig);
     else if (fig) html += fig;
   });
-  return html.replace(/\[\[IMAGE_\d+\]\]/g, "");
+  html = html.replace(/\[\[IMAGE_\d+\]\]/g, "");
+  return appendAffiliateToHtml(html, { site: target, keyword, catalog: DATA.affiliateCatalog });
 }
 
 // ---------- 검토 카드 ----------
@@ -411,6 +414,7 @@ async function prepare({ plat, target, keyword, imageCount, imageSite }) {
     tone: $("tone").value,
     length: $("length").value,
     extra: $("extra").value.trim(),
+    lang: target.lang || "ko",
   });
   log(`글 완성: ${esc(post.title)}`);
 
@@ -442,7 +446,7 @@ async function publishItem({ plat, target, item, publishMode, scheduleAt }) {
     log("블로그스팟에 등록 중…");
     const created = await blogger.createPost(token, target.blogId, {
       title: item.post.title,
-      content: buildHtml(item.post, item.images),
+      content: buildHtml(item.post, item.images, { target, keyword: item.keyword }),
       labels: item.post.tags || [],
       publishMode,
       scheduleAt,
@@ -460,7 +464,7 @@ async function publishItem({ plat, target, item, publishMode, scheduleAt }) {
     title: item.post.title,
     slug: item.post.slug || undefined,
     excerpt: item.post.excerpt || "",
-    content: buildHtml(item.post, item.images),
+    content: buildHtml(item.post, item.images, { target, keyword: item.keyword }),
     tags,
     featured_media: featured ? featured.id : 0,
   };
