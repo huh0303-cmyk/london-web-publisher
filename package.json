@@ -1,0 +1,30 @@
+{
+  "name": "tistory-auto-publisher",
+  "version": "1.0.0",
+  "description": "Tistory 5개 블로그 자동 발행 시스템 (Claude 4.5 + OpenAI Images)",
+  "main": "tistory-auto-publisher.js",
+  "scripts": {
+    "start": "node tistory-auto-publisher.js",
+    "publish": "node tistory-auto-publish-playwright.js",
+    "test": "echo \"Tests not yet implemented\" && exit 0"
+  },
+  "keywords": [
+    "tistory",
+    "blog",
+    "auto-publish",
+    "claude",
+    "openai",
+    "gemini"
+  ],
+  "author": "huh0303",
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.40.0"
+  },
+  "devDependencies": {
+    "dotenv": "^16.3.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
