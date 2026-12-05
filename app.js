@@ -383,8 +383,8 @@ async function run() {
       log(`완료 → <a href="${esc(r.link)}" target="_blank">${esc(r.title)}</a>${r.editUrl ? ` · <a href="${esc(r.editUrl)}" target="_blank">편집 화면</a>` : ""}`, "ok");
       addHistory({ site: target.name, title: r.title, link: r.link, status: r.status });
     } catch (e) {
-      log(`실패: ${esc(e.message)}`, "err");
-      addHistory({ site: target.name, title: `(실패) ${keyword}`, link: "", status: "error" });
+      log(`실패: ${esc(e.message)}${e.editUrl ? ` · <a href="${esc(e.editUrl)}" target="_blank">기존 글 확인</a>` : ""}`, "err");
+      addHistory({ site: target.name, title: `(실패) ${keyword}`, link: e.editUrl || "", status: "error" });
     }
   }
 

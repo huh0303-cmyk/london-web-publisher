@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node tistory-auto-publisher.js",
     "publish": "node tistory-auto-publish-playwright.js",
-    "test": "echo \"Tests not yet implemented\" && exit 0"
+    "test": "node --test tests/*.test.mjs"
   },
   "keywords": [
     "tistory",
